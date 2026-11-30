@@ -20,6 +20,9 @@ use SchrammelCodes\EpcQrCode\Model\IbanNormalizer;
  */
 class IbanTest extends TestCase
 {
+    /**
+     * @dataProvider validValueDataProvider
+     */
     #[DataProvider('validValueDataProvider')]
     public function testBeforeSaveNormalizesValidValues(?string $value, string $expected): void
     {
@@ -44,6 +47,9 @@ class IbanTest extends TestCase
         ];
     }
 
+    /**
+     * @dataProvider invalidValueDataProvider
+     */
     #[DataProvider('invalidValueDataProvider')]
     public function testBeforeSaveThrowsExceptionOnInvalidValues(string $value, string $messageRegex): void
     {

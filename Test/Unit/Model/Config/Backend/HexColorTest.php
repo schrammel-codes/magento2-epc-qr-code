@@ -19,6 +19,9 @@ use SchrammelCodes\EpcQrCode\Model\Config\Backend\HexColor;
  */
 class HexColorTest extends TestCase
 {
+    /**
+     * @dataProvider validValueDataProvider
+     */
     #[DataProvider('validValueDataProvider')]
     public function testBeforeSaveNormalizesValidValues(?string $value, string $expected): void
     {
@@ -42,6 +45,9 @@ class HexColorTest extends TestCase
         ];
     }
 
+    /**
+     * @dataProvider invalidValueDataProvider
+     */
     #[DataProvider('invalidValueDataProvider')]
     public function testBeforeSaveThrowsExceptionOnInvalidValues(string $value): void
     {

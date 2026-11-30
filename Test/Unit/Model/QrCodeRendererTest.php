@@ -248,6 +248,9 @@ class QrCodeRendererTest extends TestCase
         $this->assertFalse($renderer->canRender($this->getOrderMock(100.00)));
     }
 
+    /**
+     * @dataProvider missingBeneficiaryNameDataProvider
+     */
     #[DataProvider('missingBeneficiaryNameDataProvider')]
     public function testCanRenderLogsErrorWhenBeneficiaryNameIsMissing(?string $beneficiaryName): void
     {
@@ -283,6 +286,9 @@ class QrCodeRendererTest extends TestCase
         ];
     }
 
+    /**
+     * @dataProvider orderCurrencyDataProvider
+     */
     #[DataProvider('orderCurrencyDataProvider')]
     public function testCanRenderDependsOnOrderCurrency(?string $currencyCode, bool $expected): void
     {
@@ -316,6 +322,9 @@ class QrCodeRendererTest extends TestCase
         ];
     }
 
+    /**
+     * @dataProvider optionalFieldsDataProvider
+     */
     #[DataProvider('optionalFieldsDataProvider')]
     public function testRendersQrCodeWithEmptyOptionalFields(?string $bic, ?string $customerHint): void
     {
@@ -353,6 +362,9 @@ class QrCodeRendererTest extends TestCase
         ];
     }
 
+    /**
+     * @dataProvider colorDataProvider
+     */
     #[DataProvider('colorDataProvider')]
     public function testQrCodeColors(
         ?string $codeColor,
