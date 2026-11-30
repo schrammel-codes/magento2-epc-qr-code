@@ -6,6 +6,9 @@ on:
       - develop-2.x
       - 'release-*'
 
+permissions:
+  contents: read
+
 jobs:
   phpunit:
     name: "Magento ${{ matrix.magento-version }} / PHP ${{ matrix.php-version }}"
