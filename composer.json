@@ -40,11 +40,11 @@
         }
     },
     "require-dev": {
-        "phpunit/phpunit": "^10.5 || ^11.0",
-        "magento/magento-coding-standard": "^41",
-        "phpstan/phpstan": "^2.1",
         "bitexpert/phpstan-magento": "^0.44",
-        "phpstan/extension-installer": "^1.4"
+        "magento/magento-coding-standard": "^41",
+        "phpstan/extension-installer": "^1.4",
+        "phpstan/phpstan": "^2.1",
+        "phpunit/phpunit": "^10.5 || ^11.0"
     },
     "scripts": {
         "generate": "php bin/generate-factories.php",
@@ -55,8 +55,8 @@
     },
     "config": {
         "allow-plugins": {
-            "magento/composer-dependency-version-audit-plugin": true,
             "dealerdirect/phpcodesniffer-composer-installer": true,
+            "magento/composer-dependency-version-audit-plugin": true,
             "phpstan/extension-installer": true
         }
     }
